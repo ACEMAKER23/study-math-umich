@@ -1,0 +1,497 @@
+[
+  {
+    "id": "215-partial-001",
+    "course": "Math 215",
+    "topic": "Partial Derivatives",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap14Sec1/Q03.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 7, 1);\n$b = random(2, 6, 1);\n$n = random(2, 4, 1);\n$m = random(2, 4, 1);\nBEGIN_TEXT\nFind the partial derivative with respect to $x$:\n\\( f(x,y) = $a x^{$n} y^{$m} + $b y^2 \\)\n\\( f_x = \\) \\{ans_rule(30)\\}\nEND_TEXT\nANS(fun_cmp(\"$a*$n*x**($n-1)*y**$m\", var=>['x','y']));",
+    "template": "Find $f_x$, the partial derivative with respect to $x$:\n\n$f(x,y) = {a}x^{n}y^{m} + {b}y^2$",
+    "answer_prefix": "f_x =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": [
+        2,
+        3,
+        4
+      ],
+      "m": [
+        2,
+        3,
+        4
+      ]
+    },
+    "answer_formula": "a*n*x**(n-1)*y**m",
+    "answer_sympy": "{a}*{n}*x**({n}-1)*y**{m}",
+    "hints": [
+      "Treat $y$ as a constant and differentiate with respect to $x$ only",
+      "Apply the Power Rule to the $x$ part: $\\frac{\\partial}{\\partial x}[x^{n}] = {n}x^{n-1}$",
+      "The term ${b}y^2$ has no $x$ in it, so its partial derivative with respect to $x$ is $0$",
+      "Answer: ${a} \\cdot {n} \\cdot x^{n-1} \\cdot y^{m}$"
+    ]
+  },
+  {
+    "id": "215-partial-002",
+    "course": "Math 215",
+    "topic": "Partial Derivatives",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap14Sec1/Q05.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 6, 1);\n$b = random(2, 5, 1);\n$n = random(2, 4, 1);\n$m = random(2, 4, 1);\nBEGIN_TEXT\nFind the partial derivative with respect to $y$:\n\\( f(x,y) = {$a} x^{$n} y^{$m} + {$b} x^3 \\)\n\\( f_y = \\) \\{ans_rule(30)\\}\nEND_TEXT\nANS(fun_cmp(\"$a*$m*x**$n*y**($m-1)\", var=>['x','y']));",
+    "template": "Find $f_y$, the partial derivative with respect to $y$:\n\n$f(x,y) = {a}x^{n}y^{m} + {b}x^3$",
+    "answer_prefix": "f_y =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": [
+        2,
+        3,
+        4
+      ],
+      "m": [
+        2,
+        3,
+        4
+      ]
+    },
+    "answer_formula": "a*m*x**n*y**(m-1)",
+    "answer_sympy": "{a}*{m}*x**{n}*y**({m}-1)",
+    "hints": [
+      "Treat $x$ as a constant and differentiate with respect to $y$ only",
+      "Apply the Power Rule to the $y$ part: $\\frac{\\partial}{\\partial y}[y^{m}] = {m}y^{m-1}$",
+      "The term ${b}x^3$ has no $y$, so its partial with respect to $y$ is $0$",
+      "Answer: ${a} \\cdot {m} \\cdot x^{n} \\cdot y^{m-1}$"
+    ]
+  },
+  {
+    "id": "215-partial-003",
+    "course": "Math 215",
+    "topic": "Partial Derivatives",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap14Sec2/Q02.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 5, 1);\n$b = random(2, 5, 1);\nBEGIN_TEXT\nFind both partial derivatives of:\n\\( f(x,y) = $a x^2 y + $b x y^3 \\)\nEND_TEXT\nANS(fun_cmp(\"2*$a*x*y + $b*y**3\", var=>['x','y']));\nANS(fun_cmp(\"$a*x**2 + 3*$b*x*y**2\", var=>['x','y']));",
+    "template": "Find $f_x$, the partial derivative with respect to $x$, for $f(x,y) = {a}x^2y + {b}xy^3$.",
+    "answer_prefix": "f_x =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "answer_formula": "2*a*x*y + b*y**3",
+    "answer_sympy": "2*{a}*x*y + {b}*y**3",
+    "hints": [
+      "For $f_x$: treat $y$ as constant. Differentiate ${a}x^2y$ -> ${2a}xy$, and ${b}xy^3$ -> ${b}y^3$",
+      "The problem asks only for $f_x$, so you do not need to enter $f_y$",
+      "Enter ${2a}xy + {b}y^3$"
+    ]
+  },
+  {
+    "id": "215-vectors-001",
+    "course": "Math 215",
+    "topic": "Vectors",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap12Sec2/Q01.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(1, 5, 1);\n$b = random(1, 5, 1);\n$c = random(1, 5, 1);\n$d = random(1, 5, 1);\n$e = random(1, 5, 1);\n$f = random(1, 5, 1);\nBEGIN_TEXT\nLet $\\vec{u} = \\langle $a, $b, $c \\rangle$ and $\\vec{v} = \\langle $d, $e, $f \\rangle$.\nFind $\\vec{u} + \\vec{v}$.\nEND_TEXT\nANS(num_cmp($a+$d));\nANS(num_cmp($b+$e));\nANS(num_cmp($c+$f));",
+    "template": "Let $\\vec{u} = \\langle {a}, {b}, {c} \\rangle$ and $\\vec{v} = \\langle {d}, {e}, {f} \\rangle$.\n\nFind the $x$-component of $\\vec{u} + \\vec{v}$.",
+    "answer_prefix": "x-component =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "d": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "e": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "f": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "answer_formula": "a + d",
+    "answer_sympy": "{a} + {d}",
+    "hints": [
+      "Vector addition is done component by component",
+      "$\\vec{u} + \\vec{v} = \\langle {a}+{d},\\; {b}+{e},\\; {c}+{f} \\rangle$",
+      "The $x$-component is simply ${a} + {d}$"
+    ]
+  },
+  {
+    "id": "215-vectors-002",
+    "course": "Math 215",
+    "topic": "Vectors",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap12Sec2/Q04.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(1, 6, 1);\n$b = random(1, 6, 1);\n$c = random(1, 6, 1);\nBEGIN_TEXT\nFind the magnitude (length) of $\\vec{v} = \\langle $a, $b, $c \\rangle$.\nEND_TEXT\nANS(num_cmp(sqrt($a**2 + $b**2 + $c**2)));",
+    "template": "Find the magnitude of $\\vec{v} = \\langle {a}, {b}, {c} \\rangle$.\n\nRound to 4 decimal places if needed.",
+    "answer_prefix": "|v| =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "answer_formula": "(a**2 + b**2 + c**2)**0.5",
+    "answer_sympy": "({a}**2 + {b}**2 + {c}**2)**0.5",
+    "hints": [
+      "The magnitude formula is $|\\vec{v}| = \\sqrt{v_x^2 + v_y^2 + v_z^2}$",
+      "Plug in: $\\sqrt{{a}^2 + {b}^2 + {c}^2}$",
+      "Compute $\\sqrt{{{a}^2} + {{b}^2} + {{c}^2}}$ with a calculator"
+    ]
+  },
+  {
+    "id": "215-vectors-003",
+    "course": "Math 215",
+    "topic": "Vectors",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap12Sec3/Q02.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a1=random(1,5,1); $a2=random(1,5,1); $a3=random(1,5,1);\n$b1=random(1,5,1); $b2=random(1,5,1); $b3=random(1,5,1);\nBEGIN_TEXT\nCompute the dot product:\n$\\vec{u} = \\langle $a1, $a2, $a3 \\rangle$, $\\vec{v} = \\langle $b1, $b2, $b3 \\rangle$\nEND_TEXT\nANS(num_cmp($a1*$b1 + $a2*$b2 + $a3*$b3));",
+    "template": "Compute the dot product $\\vec{u} \\cdot \\vec{v}$ where:\n\n$\\vec{u} = \\langle {a}, {b}, {c} \\rangle$, $\\;\\vec{v} = \\langle {d}, {e}, {f} \\rangle$",
+    "answer_prefix": "u dot v =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "d": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "e": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "f": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "answer_formula": "a*d + b*e + c*f",
+    "answer_sympy": "{a}*{d} + {b}*{e} + {c}*{f}",
+    "hints": [
+      "Dot product: multiply corresponding components then add them all up",
+      "$\\vec{u} \\cdot \\vec{v} = ({a})({d}) + ({b})({e}) + ({c})({f})$",
+      "This gives a single number (scalar), not a vector"
+    ]
+  },
+  {
+    "id": "215-vectors-004",
+    "course": "Math 215",
+    "topic": "Vectors",
+    "difficulty": "hard",
+    "pg_source": "Michigan/Chap12Sec4/Q03.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a=random(1,4,1); $b=random(1,4,1);\n$c=random(1,4,1); $d=random(1,4,1);\nBEGIN_TEXT\nFind the $z$-component of $\\vec{u} \\times \\vec{v}$ where\n$\\vec{u}=\\langle $a, $b, 0\\rangle$, $\\vec{v}=\\langle $c, $d, 0\\rangle$.\nEND_TEXT\nANS(num_cmp($a*$d - $b*$c));",
+    "template": "Find the $z$-component of the cross product $\\vec{u} \\times \\vec{v}$ where:\n\n$\\vec{u} = \\langle {a}, {b}, 0 \\rangle$, $\\;\\vec{v} = \\langle {c}, {d}, 0 \\rangle$",
+    "answer_prefix": "z-component =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "d": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "answer_formula": "a*d - b*c",
+    "answer_sympy": "{a}*{d} - {b}*{c}",
+    "hints": [
+      "The cross product $\\vec{u} \\times \\vec{v}$ uses the determinant formula",
+      "For vectors in the $xy$-plane (z=0), the $z$-component is $u_x v_y - u_y v_x$",
+      "Compute ${a} \\times {d} - {b} \\times {c}$"
+    ]
+  },
+  {
+    "id": "215-multivar-001",
+    "course": "Math 215",
+    "topic": "Multivariable Optimization",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap14Sec3/Q01.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 6, 1);\n$b = random(2, 6, 1);\nBEGIN_TEXT\nFind the critical point of $f(x,y) = (x-$a)^2 + (y-$b)^2$.\nGive the $x$-coordinate of the critical point.\nEND_TEXT\nANS(num_cmp($a));",
+    "template": "Find the critical point of $f(x,y) = (x-{a})^2 + (y-{b})^2$.\n\nGive the $x$-coordinate of the critical point.",
+    "answer_prefix": "x =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "answer_formula": "a",
+    "answer_sympy": "{a}",
+    "hints": [
+      "Set both partial derivatives equal to zero to find critical points",
+      "$f_x = 2(x - {a}) = 0 \\Rightarrow x = {a}$",
+      "$f_y = 2(y - {b}) = 0 \\Rightarrow y = {b}$",
+      "The critical point is $({a}, {b})$ - a global minimum"
+    ]
+  },
+  {
+    "id": "215-multivar-002",
+    "course": "Math 215",
+    "topic": "Multivariable Optimization",
+    "difficulty": "hard",
+    "pg_source": "Michigan/Chap14Sec3/Q05.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 5, 1);\n$b = random(2, 5, 1);\nBEGIN_TEXT\nFor $f(x,y) = x^2 - $a x + y^2 - $b y + 10$, find the minimum value.\nEND_TEXT\nANS(num_cmp(10 - $a**2/4 - $b**2/4));",
+    "template": "Find the minimum value of $f(x,y) = x^2 - {a}x + y^2 - {b}y + 10$.",
+    "answer_prefix": "Minimum value =",
+    "variables": {
+      "a": [
+        2,
+        4,
+        6
+      ],
+      "b": [
+        2,
+        4,
+        6
+      ]
+    },
+    "answer_formula": "10 - a**2/4 - b**2/4",
+    "answer_sympy": "10 - {a}**2/4 - {b}**2/4",
+    "hints": [
+      "Complete the square for both $x$ and $y$",
+      "$(x^2 - {a}x) = (x - {a}/2)^2 - ({a}/2)^2$",
+      "$(y^2 - {b}y) = (y - {b}/2)^2 - ({b}/2)^2$",
+      "The minimum value is $10 - ({a}/2)^2 - ({b}/2)^2$"
+    ]
+  },
+  {
+    "id": "215-double-integral-001",
+    "course": "Math 215",
+    "topic": "Double Integrals",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap15Sec1/Q02.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(1, 5, 1);\n$b = random(1, 4, 1);\n$c = random(1, 4, 1);\nBEGIN_TEXT\nEvaluate the double integral:\n\\( \\int_0^{$a} \\int_0^{$b} $c \\, dy\\, dx \\)\nEND_TEXT\nANS(num_cmp($a * $b * $c));",
+    "template": "Evaluate the double integral:\n\n$$\\int_0^{a} \\int_0^{b} {c} \\, dy\\, dx$$",
+    "answer_prefix": "Answer =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "answer_formula": "a * b * c",
+    "answer_sympy": "{a} * {b} * {c}",
+    "hints": [
+      "Integrate the inner integral first (with respect to $y$): $\\int_0^{b} {c}\\, dy = {c}\\cdot y\\Big|_0^{b} = {c} \\cdot {b}$",
+      "Then integrate the result with respect to $x$: $\\int_0^{a} ({c}\\cdot {b})\\, dx = ({c}\\cdot {b})\\cdot x\\Big|_0^{a} = {c} \\cdot {b} \\cdot {a}$",
+      "For a constant integrand over a rectangle, the answer is simply: constant times width times height"
+    ]
+  },
+  {
+    "id": "215-double-integral-002",
+    "course": "Math 215",
+    "topic": "Double Integrals",
+    "difficulty": "hard",
+    "pg_source": "Michigan/Chap15Sec1/Q06.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(1, 4, 1);\n$b = random(1, 4, 1);\nBEGIN_TEXT\nEvaluate:\n\\( \\int_0^{$a} \\int_0^{$b} x y \\, dy\\, dx \\)\nEND_TEXT\nANS(num_cmp($a**2 * $b**2 / 4));",
+    "template": "Evaluate the double integral:\n\n$$\\int_0^{a} \\int_0^{b} xy \\, dy\\, dx$$",
+    "answer_prefix": "Answer =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "answer_formula": "a**2 * b**2 / 4",
+    "answer_sympy": "{a}**2 * {b}**2 / 4",
+    "hints": [
+      "Inner integral (with respect to $y$, treating $x$ as constant): $\\int_0^{b} xy\\, dy = x \\cdot \\frac{y^2}{2}\\Big|_0^{b} = \\frac{{b}^2 x}{2}$",
+      "Outer integral: $\\int_0^{a} \\frac{{b}^2 x}{2}\\, dx = \\frac{{b}^2}{2} \\cdot \\frac{x^2}{2}\\Big|_0^{a} = \\frac{{b}^2 {a}^2}{4}$",
+      "Final answer: $\\frac{{a}^2 {b}^2}{4}$"
+    ]
+  },
+  {
+    "id": "215-gradient-001",
+    "course": "Math 215",
+    "topic": "Gradient & Directional Derivatives",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap14Sec4/Q01.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 5, 1);\n$b = random(2, 5, 1);\n$n = random(2, 3, 1);\nBEGIN_TEXT\nFind the $x$-component of the gradient of $f(x,y) = $a x^{$n} + $b y^2$\nat the point $(1, 1)$.\nEND_TEXT\nANS(num_cmp($a * $n));",
+    "template": "Find the $x$-component of $\\nabla f$ at the point $(1,1)$, where:\n\n$f(x,y) = {a}x^{n} + {b}y^2$",
+    "answer_prefix": "x-component =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": [
+        2,
+        3
+      ]
+    },
+    "answer_formula": "a * n",
+    "answer_sympy": "{a} * {n}",
+    "hints": [
+      "The gradient is $\\nabla f = \\langle f_x,\\, f_y \\rangle$",
+      "Compute $f_x = {a} \\cdot {n} \\cdot x^{n-1}$",
+      "Evaluate at $(1,1)$: $f_x(1,1) = {a} \\cdot {n} \\cdot 1^{n-1} = {a*n}$"
+    ]
+  }
+]

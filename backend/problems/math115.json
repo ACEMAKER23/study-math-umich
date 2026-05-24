@@ -1,0 +1,237 @@
+[
+  {
+    "id": "115-deriv-001",
+    "course": "Math 115",
+    "topic": "Derivatives",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap3Sec1/Q01.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 9, 1);\n$n = random(2, 5, 1);\n$ans = $a * $n;\nBEGIN_TEXT\nFind the derivative of \\( f(x) = $a x^{$n} \\).\n\\( f'(x) = \\) \\{ans_rule(20)\\}\nEND_TEXT\nANS(fun_cmp(\"$ans * x^($n - 1)\"));",
+    "template": "Find the derivative of $f(x) = {a}x^{n}$.",
+    "answer_prefix": "f'(x) =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "answer_formula": "a*n*x**(n-1)",
+    "answer_sympy": "{a}*{n}*x**({n}-1)",
+    "hints": [
+      "Use the Power Rule: $\\frac{d}{dx}[x^k] = kx^{k-1}$",
+      "Bring the exponent {n} down and multiply by the coefficient {a}",
+      "The answer has the form $(a \\cdot n)x^{n-1}$, where $a={a}$ and $n={n}$"
+    ]
+  },
+  {
+    "id": "115-deriv-002",
+    "course": "Math 115",
+    "topic": "Derivatives",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap3Sec1/Q05.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 8, 1);\n$b = random(1, 6, 1);\n$n = random(2, 4, 1);\n$m = random(2, 3, 1);\nBEGIN_TEXT\nFind the derivative of \\( f(x) = $a x^{$n} + $b x^{$m} \\).\nEND_TEXT\nANS(fun_cmp(\"$a*$n*x**($n-1) + $b*$m*x**($m-1)\"));",
+    "template": "Find the derivative of $f(x) = {a}x^{n} + {b}x^{m}$.",
+    "answer_prefix": "f'(x) =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": [
+        3,
+        4,
+        5
+      ],
+      "m": [
+        2,
+        3
+      ]
+    },
+    "answer_formula": "a*n*x**(n-1) + b*m*x**(m-1)",
+    "answer_sympy": "{a}*{n}*x**({n}-1) + {b}*{m}*x**({m}-1)",
+    "hints": [
+      "Differentiate each term separately using the Power Rule",
+      "For ${a}x^{n}$: bring down the {n} and reduce the exponent -> ${a}\\cdot{n}\\cdot x^{n-1}$",
+      "Do the same for ${b}x^{m}$ then add the results"
+    ]
+  },
+  {
+    "id": "115-deriv-003",
+    "course": "Math 115",
+    "topic": "Chain Rule",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap3Sec4/Q03.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 5, 1);\n$b = random(1, 6, 1);\n$n = random(2, 4, 1);\nBEGIN_TEXT\nFind \\( h'(x) \\) where \\( h(x) = ({$a}x + {$b})^{$n} \\).\nEND_TEXT\nANS(fun_cmp(\"$a*$n*($a*x+$b)**($n-1)\"));",
+    "template": "Find $h'(x)$ where $h(x) = ({a}x + {b})^{n}$.",
+    "answer_prefix": "h'(x) =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "n": [
+        2,
+        3,
+        4
+      ]
+    },
+    "answer_formula": "a*n*(a*x+b)**(n-1)",
+    "answer_sympy": "{a}*{n}*({a}*x+{b})**({n}-1)",
+    "hints": [
+      "Use the Chain Rule: $\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x)$",
+      "The outer function is $u^{n}$, its derivative is ${n}u^{n-1}$",
+      "The inner function is $({a}x + {b})$, its derivative is ${a}$",
+      "Multiply: ${a} \\cdot {n} \\cdot ({a}x+{b})^{n-1}$"
+    ]
+  },
+  {
+    "id": "115-limit-001",
+    "course": "Math 115",
+    "topic": "Limits",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap1Sec8/Q01.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(1, 5, 1);\n$b = random(2, 8, 1);\n$c = random(1, 9, 1);\nBEGIN_TEXT\nEvaluate: \\( \\lim_{x \\to $a} ($b x + $c) \\)\nEND_TEXT\nANS(num_cmp($b*$a + $c));",
+    "template": "Evaluate the limit: $\\lim_{{x \\to {a}}} ({b}x + {c})$.",
+    "answer_prefix": "Answer =",
+    "variables": {
+      "a": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "b": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "c": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "answer_formula": "b*a + c",
+    "answer_sympy": "{b}*{a} + {c}",
+    "hints": [
+      "For polynomials, you can use direct substitution: plug $x = {a}$ into the expression",
+      "Compute ${b} \\times {a} + {c}$"
+    ]
+  },
+  {
+    "id": "115-limit-002",
+    "course": "Math 115",
+    "topic": "Limits",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap1Sec8/Q07.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 5, 1);\n$a2 = $a**2;\nBEGIN_TEXT\nEvaluate: \\( \\lim_{x \\to $a} \\frac{x^2 - $a2}{x - $a} \\)\nEND_TEXT\nANS(num_cmp(2*$a));",
+    "template": "Evaluate: $\\lim_{{x \\to {a}}} \\dfrac{{x^2 - {a2}}}{{x - {a}}}$.",
+    "answer_prefix": "Answer =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "answer_formula": "2*a",
+    "answer_sympy": "2*{a}",
+    "derived": {
+      "a2": "a**2"
+    },
+    "hints": [
+      "Direct substitution gives $\\frac{0}{0}$ - you must factor first",
+      "Factor the numerator: $x^2 - {a2} = (x-{a})(x+{a})$",
+      "Cancel the $(x-{a})$ term, then substitute $x={a}$",
+      "Result: $({a}) + ({a}) = {2a}$"
+    ]
+  },
+  {
+    "id": "115-integral-001",
+    "course": "Math 115",
+    "topic": "Integrals",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap5Sec2/Q02.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 7, 1);\n$n = random(1, 4, 1);\n$b = random(1, 8, 1);\nBEGIN_TEXT\nFind the indefinite integral:\n\\( \\int ($a x^{$n} + $b)\\, dx \\)\nDon't forget the constant of integration C.\nEND_TEXT\nANS(fun_cmp(\"$a/($n+1)*x**($n+1) + $b*x + C\", var=>['x','C']));",
+    "template": "Find the indefinite integral: $\\int ({a}x^{n} + {b})\\, dx$. Include the constant $C$.",
+    "answer_prefix": "Answer =",
+    "variables": {
+      "a": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "n": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "b": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "answer_formula": "a/(n+1)*x**(n+1) + b*x",
+    "answer_sympy": "{a}/({n}+1)*x**({n}+1) + {b}*x",
+    "hints": [
+      "Use the Power Rule for integrals: $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$",
+      "For ${a}x^{n}$: raise the exponent by 1 -> $x^{n+1}$, divide by the new exponent $({n}+1)$",
+      "For the constant ${b}$: $\\int {b}\\,dx = {b}x$",
+      "Don't forget to add $+ C$ at the end"
+    ]
+  }
+]

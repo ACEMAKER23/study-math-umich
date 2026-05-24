@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michigan Math Practice - WeBWorK Modernization</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="page-home">
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo">
+      <img class="logo-mark" src="/static/img/umich-logo.svg" alt="University of Michigan">
+      <div>
+        <div class="logo-title">Michigan Math</div>
+        <div class="logo-sub">Problem Database</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/browse" class="nav-link">Browse Problems</a>
+      <a href="/practice" class="nav-link">Practice</a>
+      <a href="/converter" class="nav-link">PG Converter</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">From WebWork to the modern web, powering foundational math and advanced problem solving.</div>
+      <h1 class="hero-title">Math practice,<br><em>rebuilt from scratch.</em></h1>
+      <p class="hero-body">
+        This is a demo project showcasing a modernized version of the University of Michigan's WeBWorK problem system, made by Haochen Tang.
+      </p>
+      <div class="hero-actions">
+        <a href="/practice" class="btn-primary">Start Practicing</a>
+        <a href="/converter" class="btn-secondary">Try the PG Converter</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="demo-card">
+        <div class="demo-card-header">
+          <span class="chip chip-course">Math 115</span>
+          <span class="chip chip-topic">Derivatives</span>
+        </div>
+        <div class="demo-question">Find the derivative of</div>
+        <div class="demo-math">$f(x) = 3x^4 + 7x^2 - 5x$</div>
+        <div class="demo-input-row">
+          <span class="demo-label">f '(x) =</span>
+          <div class="demo-input-fake">$12x^3 + 14x - 5$</div>
+        </div>
+        <div class="demo-feedback correct">
+          <span class="check">OK</span> Correct! Power rule applied to each term.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature-card">
+        <div class="feature-icon">Question Generation</div>
+        <h3>Randomized Problems</h3>
+        <p>Every problem generates fresh numbers from real Michigan Math WeBWorK templates. Infinite practice, zero repetition.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">Modernization</div>
+        <h3>PG Code Converter</h3>
+        <p>Paste any WeBWorK .pg file. The converter extracts variables, answers, and question text - producing clean JSON instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-math">$\\cos^2(x)+\\sin^2(x)=1$</div>
+        <h3>Smart Answer Checking</h3>
+        <p>Symbolic math engine accepts equivalent forms. 12x^3 + 14x - 5 and 12x^3+14x-5 both count as correct.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">Hint</div>
+        <h3>Step-by-step Hints</h3>
+        <p>Progressive hints guide students toward the solution without giving it away - just like an office hours session.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="courses-section">
+    <div class="courses-inner">
+      <h2>Available courses</h2>
+      <div class="courses-grid">
+        <a href="/practice?course=Math+105" class="course-card">
+          <div class="course-num">105</div>
+          <div class="course-name">Pre-Calculus</div>
+          <div class="course-topics">Algebra - Functions - Inequalities</div>
+          <div class="course-count" id="count-105">Loading...</div>
+        </a>
+        <a href="/practice?course=Math+215" class="course-card featured">
+          <div class="course-badge">Most problems</div>
+          <div class="course-num">215</div>
+          <div class="course-name">Calculus III</div>
+          <div class="course-topics">Partial Derivatives - Vectors</div>
+          <div class="course-count" id="count-215">Loading...</div>
+        </a>
+        <a href="/practice?course=Math+115" class="course-card">
+          <div class="course-num">115</div>
+          <div class="course-name">Calculus I</div>
+          <div class="course-topics">Limits - Derivatives - Integrals - Chain Rule</div>
+          <div class="course-count" id="count-115">Loading...</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Michigan Math Practice - Demo Project</span>
+    <span>Built to modernize WeBWorK PG -> Python + HTML/JS</span>
+  </div>
+</footer>
+
+<script>
+  fetch('/api/courses').then(r => r.json()).then(data => {
+    const counts = {};
+    fetch('/api/problems').then(r => r.json()).then(problems => {
+      problems.forEach(p => {
+        const key = p.course.replace('Math ', '');
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      ['105','115','215'].forEach(n => {
+        const el = document.getElementById('count-' + n);
+        if (el) el.textContent = (counts[n] || 0) + ' problems';
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice - Michigan Math</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="page-practice">
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo">
+      <img class="logo-mark" src="/static/img/umich-logo.svg" alt="University of Michigan">
+      <div>
+        <div class="logo-title">Michigan Math</div>
+        <div class="logo-sub">Problem Database</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/browse" class="nav-link">Browse</a>
+      <a href="/practice" class="nav-link active">Practice</a>
+      <a href="/converter" class="nav-link">PG Converter</a>
+    </div>
+  </div>
+</nav>
+
+<div class="practice-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Course</div>
+      <div id="course-list" class="filter-list"></div>
+    </div>
+    <div class="sidebar-section" id="topic-section" style="display:none">
+      <div class="sidebar-label">Topic</div>
+      <div id="topic-list" class="filter-list"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Session Stats</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-n" id="stat-correct">0</div><div class="stat-l">correct</div></div>
+        <div class="stat-box"><div class="stat-n" id="stat-attempts">0</div><div class="stat-l">attempts</div></div>
+        <div class="stat-box"><div class="stat-n" id="stat-streak">0</div><div class="stat-l">streak</div></div>
+        <div class="stat-box"><div class="stat-n" id="stat-pct"> - </div><div class="stat-l">accuracy</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="practice-main">
+    <div id="problem-area">
+      <div class="welcome-state">
+        <h2>Select a course to begin</h2>
+        <p>Choose a course and topic from the left sidebar, then start working through randomized problems.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/static/js/practice.js"></script>
+</body>
+</html>

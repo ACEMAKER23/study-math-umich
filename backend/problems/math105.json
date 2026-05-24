@@ -1,0 +1,136 @@
+[
+  {
+    "id": "105-algebra-001",
+    "course": "Math 105",
+    "topic": "Algebra",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap1Sec1/Q02.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 6, 1);\n$b = random(1, 8, 1);\n$c = random(9, 21, 2);\nBEGIN_TEXT\nSolve for x: $a x + $b = $c\nEND_TEXT\nANS(num_cmp(($c-$b)/$a));",
+    "template": "Solve for $x$: ${a}x + {b} = {c}$.",
+    "answer_prefix": "x =",
+    "variables": {
+      "a": [2, 3, 4, 5, 6],
+      "b": [1, 2, 3, 4, 5, 6, 7, 8],
+      "c": [9, 11, 13, 15, 17, 19, 21]
+    },
+    "answer_formula": "(c-b)/a",
+    "answer_sympy": "({c}-{b})/{a}",
+    "hints": [
+      "Subtract ${b}$ from both sides: ${a}x = {c} - {b}$",
+      "Divide both sides by ${a}$",
+      "Answer: $x = \\frac{{{c}-{b}}}{{{a}}}$"
+    ]
+  },
+  {
+    "id": "105-functions-001",
+    "course": "Math 105",
+    "topic": "Functions",
+    "difficulty": "easy",
+    "pg_source": "Michigan/Chap1Sec2/Q04.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(1, 4, 1);\n$b = random(1, 5, 1);\n$c = random(0, 6, 1);\n$val = random(1, 3, 1);\nBEGIN_TEXT\nIf \\( f(x) = $a x^2 - $b x + $c \\), find \\( f($val) \\).\nEND_TEXT\nANS(num_cmp($a*$val**2 - $b*$val + $c));",
+    "template": "If $f(x) = {a}x^2 - {b}x + {c}$, find $f({val})$.",
+    "answer_prefix": "f({val}) =",
+    "variables": {
+      "a": [1, 2, 3, 4],
+      "b": [1, 2, 3, 4, 5],
+      "c": [0, 1, 2, 3, 4, 5, 6],
+      "val": [1, 2, 3]
+    },
+    "answer_formula": "a*val**2 - b*val + c",
+    "answer_sympy": "{a}*{val}**2 - {b}*{val} + {c}",
+    "hints": [
+      "Substitute $x = {val}$ everywhere you see $x$",
+      "Compute ${a}\\times({val})^2 - {b}\\times({val}) + {c}$",
+      "Follow order of operations: exponents first, then multiply, then add/subtract"
+    ]
+  },
+  {
+    "id": "105-ineq-001",
+    "course": "Math 105",
+    "topic": "Inequalities",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap1Sec5/Q03.pg",
+    "pg_raw": "## WeBWorK PG Source (original)\n$a = random(2, 5, 1);\n$b = random(1, 6, 1);\n$c = random(3, 11, 2);\nBEGIN_TEXT\nSolve: $a x - $b > $c. Give your answer as a decimal.\nEND_TEXT\nANS(num_cmp(($c+$b)/$a));",
+    "template": "Solve the inequality: ${a}x - {b} > {c}$. Enter the boundary value.",
+    "answer_prefix": "x >",
+    "variables": {
+      "a": [2, 3, 4, 5],
+      "b": [1, 2, 3, 4, 5, 6],
+      "c": [3, 5, 7, 9, 11]
+    },
+    "answer_formula": "(c+b)/a",
+    "answer_sympy": "({c}+{b})/{a}",
+    "hints": [
+      "Add ${b}$ to both sides: ${a}x > {c} + {b}$",
+      "Divide both sides by ${a}$ - since ${a}$ is positive, the inequality direction stays the same",
+      "Answer: $x > \\frac{{{c}+{b}}}{{{a}}}$"
+    ]
+  },
+  {
+    "id": "105-algebra-002",
+    "course": "Math 105",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap1Sec1/Q07.pg",
+    "pg_raw": "## WeBWorK PG Source (representative)\n$a = random(2, 6, 1);\n$b = random(1, 8, 1);\n$c = random(10, 24, 2);\nBEGIN_TEXT\nSolve for x: $a(x - $b) = $c\nEND_TEXT\nANS(num_cmp($c/$a + $b));",
+    "template": "Solve for $x$: ${a}(x - {b}) = {c}$.",
+    "answer_prefix": "x =",
+    "variables": {
+      "a": [2, 3, 4, 5, 6],
+      "b": [1, 2, 3, 4, 5, 6, 7, 8],
+      "c": [10, 12, 14, 16, 18, 20, 22, 24]
+    },
+    "answer_formula": "c/a + b",
+    "answer_sympy": "{c}/{a} + {b}",
+    "hints": [
+      "First divide both sides by ${a}$: $x - {b} = \\frac{{{c}}}{{{a}}}$",
+      "Add ${b}$ to both sides",
+      "Answer: $x = \\frac{{{c}}}{{{a}}} + {b}$"
+    ]
+  },
+  {
+    "id": "105-functions-002",
+    "course": "Math 105",
+    "topic": "Functions",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap1Sec3/Q06.pg",
+    "pg_raw": "## WeBWorK PG Source (representative)\n$a = random(2, 5, 1);\n$b = random(1, 6, 1);\n$c = random(2, 5, 1);\n$d = random(0, 5, 1);\n$val = random(1, 4, 1);\nBEGIN_TEXT\nLet f(x) = $a x + $b and g(x) = $c x + $d. Find (f o g)($val).\nEND_TEXT\nANS(num_cmp($a*($c*$val+$d)+$b));",
+    "template": "Let $f(x) = {a}x + {b}$ and $g(x) = {c}x + {d}$. Find $(f \\circ g)({val})$.",
+    "answer_prefix": "(f o g)({val}) =",
+    "variables": {
+      "a": [2, 3, 4, 5],
+      "b": [1, 2, 3, 4, 5, 6],
+      "c": [2, 3, 4, 5],
+      "d": [0, 1, 2, 3, 4, 5],
+      "val": [1, 2, 3, 4]
+    },
+    "answer_formula": "a*(c*val+d)+b",
+    "answer_sympy": "{a}*({c}*{val}+{d})+{b}",
+    "hints": [
+      "Composition means $(f \\circ g)({val}) = f(g({val}))$",
+      "First compute $g({val}) = {c}\\cdot {val} + {d}$",
+      "Then substitute that value into $f(x) = {a}x + {b}$"
+    ]
+  },
+  {
+    "id": "105-ineq-002",
+    "course": "Math 105",
+    "topic": "Inequalities",
+    "difficulty": "medium",
+    "pg_source": "Michigan/Chap1Sec5/Q08.pg",
+    "pg_raw": "## WeBWorK PG Source (representative)\n$a = random(1, 7, 1);\n$b = random(2, 6, 1);\nBEGIN_TEXT\nSolve |x - $a| < $b. Enter the right endpoint of the solution interval.\nEND_TEXT\nANS(num_cmp($a+$b));",
+    "template": "Solve $|x - {a}| < {b}$. Enter the right endpoint of the solution interval.",
+    "answer_prefix": "right endpoint =",
+    "variables": {
+      "a": [1, 2, 3, 4, 5, 6, 7],
+      "b": [2, 3, 4, 5, 6]
+    },
+    "answer_formula": "a + b",
+    "answer_sympy": "{a} + {b}",
+    "hints": [
+      "Rewrite $|x - {a}| < {b}$ as $-{b} < x - {a} < {b}$",
+      "Add ${a}$ to all three parts of the inequality",
+      "The solution interval is $({a}-{b},\\; {a}+{b})$, so the right endpoint is ${a}+{b}$"
+    ]
+  }
+]

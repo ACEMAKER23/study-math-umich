@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PG Converter - Michigan Math</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="page-converter">
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo">
+      <img class="logo-mark" src="/static/img/umich-logo.svg" alt="University of Michigan">
+      <div>
+        <div class="logo-title">Michigan Math</div>
+        <div class="logo-sub">Problem Database</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/browse" class="nav-link">Browse</a>
+      <a href="/practice" class="nav-link">Practice</a>
+      <a href="/converter" class="nav-link active">PG Converter</a>
+    </div>
+  </div>
+</nav>
+
+<div class="converter-layout">
+  <div class="converter-header">
+    <h1>PG -> JSON Converter</h1>
+    <p>Paste a WeBWorK <code>.pg</code> file below. The converter extracts variables, answers, and question text - producing a clean JSON problem ready for the database.</p>
+  </div>
+
+  <div class="converter-grid">
+    <!-- Left: PG Input -->
+    <div class="converter-panel">
+      <div class="panel-header">
+        <span class="panel-title">WeBWorK PG Code</span>
+        <div class="panel-actions">
+          <button class="btn-small" id="btn-example">Load example</button>
+          <button class="btn-small" id="btn-clear">Clear</button>
+        </div>
+      </div>
+      <textarea id="pg-input" class="code-input" spellcheck="false" placeholder="Paste your .pg file here...
+
+Example:
+DOCUMENT();
+loadMacros('PG.pl', 'PGbasicmacros.pl', 'PGanswermacros.pl');
+
+$a = random(2, 9, 1);
+$n = random(2, 5, 1);
+$ans = $a * $n;
+
+BEGIN_TEXT
+Find the derivative of \( f(x) = $a x^{$n} \).
+\( f'(x) = \) \{ans_rule(20)\}
+END_TEXT
+
+ANS(num_cmp($ans * x^($n - 1)));
+ENDDOCUMENT();"></textarea>
+      <button class="btn-convert" id="btn-convert">
+        <span id="convert-label">Convert to JSON -></span>
+      </button>
+    </div>
+
+    <!-- Right: Output -->
+    <div class="converter-panel">
+      <div class="panel-header">
+        <span class="panel-title">Converted Output</span>
+        <div class="panel-actions">
+          <button class="btn-small" id="btn-copy" style="display:none">Copy JSON</button>
+          <button class="btn-small active" id="btn-tab-json">JSON</button>
+          <button class="btn-small" id="btn-tab-preview">Preview</button>
+        </div>
+      </div>
+
+      <div id="output-json" class="code-output">
+        <div class="output-placeholder">
+          <div class="placeholder-icon">{ }</div>
+          <p>Converted JSON will appear here</p>
+        </div>
+      </div>
+
+      <div id="output-preview" style="display:none" class="preview-panel">
+        <div class="preview-placeholder">
+          <p>Rendered problem preview will appear here after conversion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conversion notes -->
+  <div id="notes-panel" class="notes-panel" style="display:none">
+    <div class="notes-header">Conversion log</div>
+    <div id="notes-list" class="notes-list"></div>
+  </div>
+</div>
+
+<script src="/static/js/converter.js"></script>
+</body>
+</html>

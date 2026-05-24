@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Problems - Michigan Math</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="page-browse">
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo">
+      <img class="logo-mark" src="/static/img/umich-logo.svg" alt="University of Michigan">
+      <div>
+        <div class="logo-title">Michigan Math</div>
+        <div class="logo-sub">Problem Database</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/browse" class="nav-link active">Browse</a>
+      <a href="/practice" class="nav-link">Practice</a>
+      <a href="/converter" class="nav-link">PG Converter</a>
+    </div>
+  </div>
+</nav>
+
+<div class="browse-layout">
+  <div class="browse-header">
+    <h1>Problem Library</h1>
+    <p>Browse all converted WeBWorK problems by course and topic.</p>
+    <div class="browse-filters">
+      <select id="filter-course" class="filter-select">
+        <option value="">All courses</option>
+      </select>
+      <select id="filter-topic" class="filter-select">
+        <option value="">All topics</option>
+      </select>
+      <select id="filter-difficulty" class="filter-select">
+        <option value="">All difficulties</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="problem-grid" class="problem-grid">
+    <div class="loading-state">Loading problems...</div>
+  </div>
+</div>
+
+<script src="/static/js/browse.js"></script>
+</body>
+</html>
