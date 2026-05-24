@@ -2,7 +2,7 @@
 app.py - Michigan Math Practice: Flask backend
 """
 import json, os, random, sys
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_from_directory
 
 sys.path.insert(0, os.path.dirname(__file__))
 from engine.randomizer  import get_instance, pick_variables
@@ -101,6 +101,12 @@ def browse():      return render_template("browse.html")
 
 @app.route("/converter")
 def converter():   return render_template("converter.html")
+
+@app.route("/<path:filename>")
+def static_root_file(filename):
+    if filename.startswith("google") and filename.endswith(".html"):
+        return send_from_directory(app.static_folder, filename)
+    return api_error("Not found.", 404, "not_found")
 
 # -- API: course + topic list -------------------------------------------------
 @app.route("/api/courses")
